@@ -6,7 +6,8 @@
   <meta name="robots" content="noindex">
   <meta name="description" content="Justin Joy studies cybersecurity at Houston City College and has a background in enterprise IT infrastructure.">
   <title>Justin Joy</title>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
+  <script defer src="site-navigation.js"></script>
   <script defer src="scroll-reveal.js?v=2"></script>
 </head>
 <body id="top">
@@ -14,7 +15,10 @@
   <header class="site-header">
     <div class="shell bar">
       <a class="brand" href="#top" aria-label="Justin Joy, home">Justin Joy</a>
-      <nav aria-label="Main navigation">
+      <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false">
+        <span class="menu-icon" aria-hidden="true"></span>Menu
+      </button>
+      <nav id="main-navigation" aria-label="Main navigation">
         <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a>
         <a href="#projects">Projects</a><a href="#reflections">Reflections</a><a href="#resume">Résumé</a>
       </nav>
@@ -54,7 +58,7 @@
           <p>Justin’s choice, quote, and explanation are pending.</p>
         </div>
       </div>
-      <figure class="shell word-cloud" id="word-cloud">
+      <figure class="shell word-cloud" id="word-cloud" data-reveal="cloud">
         <picture>
           <source media="(width &gt; 760px)" srcset="assets/word-cloud-wide.jpg" width="1500" height="500">
           <img src="assets/word-cloud.jpg" width="1024" height="1024" alt="Word cloud highlighting cybersecurity, networking, infrastructure, and leadership" aria-describedby="word-cloud-terms">
