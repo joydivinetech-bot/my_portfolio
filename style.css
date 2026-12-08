@@ -346,7 +346,6 @@ h1 { font-size: clamp(4rem, 8.3vw, 7.9rem); line-height: .97; letter-spacing: -.
   [data-reveal].has-entered {
     animation: slide-in 860ms cubic-bezier(.16, 1, .3, 1) var(--reveal-delay) backwards;
   }
-  [data-reveal="cloud"].has-entered { animation: cloud-arrival 1050ms var(--ease) backwards; }
   [data-reveal]:focus-within { animation: none; }
   .split .copy { --reveal-delay: 95ms; }
   .skills article:nth-child(2) { --reveal-delay: 80ms; }
@@ -356,9 +355,8 @@ h1 { font-size: clamp(4rem, 8.3vw, 7.9rem); line-height: .97; letter-spacing: -.
     .split .copy, .skills article:nth-child(n) { --reveal-delay: 0ms; }
   }
 }
-@keyframes cloud-arrival {
-  from { opacity: .18; transform: translateY(1.75rem) scale(.965); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .word-cloud.is-waiting picture { opacity: 0; }
 }
 @keyframes intro-in {
   from { opacity: .22; transform: translateY(.85rem); }

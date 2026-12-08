@@ -16,3 +16,35 @@ if (motionAllowed.matches && 'IntersectionObserver' in window) {
     }
   }
 }
+
+// The animated variants reveal each term in its original position and play once.
+const cloud = document.querySelector('#word-cloud');
+if (cloud && motionAllowed.matches && 'IntersectionObserver' in window) {
+  const wide = cloud.querySelector('source');
+  const image = cloud.querySelector('img');
+  const originalWide = wide.srcset;
+  const originalCompact = image.getAttribute('src');
+  const show = () => cloud.classList.remove('is-waiting');
+  const restore = () => {
+    observer.disconnect();
+    image.removeEventListener('error', restore);
+    wide.srcset = originalWide;
+    image.src = originalCompact;
+    show();
+  };
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    image.addEventListener('load', () => {
+      if (image.currentSrc.endsWith('.webp')) show();
+    });
+    image.addEventListener('error', restore, { once: true });
+    wide.srcset = 'assets/word-cloud-wide.webp';
+    image.src = 'assets/word-cloud.webp';
+  });
+  cloud.classList.add('is-waiting');
+  observer.observe(cloud);
+  motionAllowed.addEventListener('change', event => {
+    if (!event.matches) restore();
+  });
+}
