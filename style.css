@@ -312,6 +312,16 @@ h1 { font-size: clamp(4rem, 8.3vw, 7.9rem); line-height: .97; letter-spacing: -.
   .site-header[data-menu-ready] nav a::after { display: none; }
   .hero-grid, .split { grid-template-columns: 1fr; gap: 1.9rem; }
   .hero-grid { min-height: auto; }
+  .hero-copy { display: contents; }
+  .hero-copy .actions {
+    order: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: .6rem;
+    width: min(96%, 26rem);
+    margin-top: -.6rem;
+  }
+  .hero-copy .actions .button { padding-inline: .5rem; text-align: center; }
   .portrait { justify-self: start; width: min(96%, 26rem); margin: .5rem 0 0; }
   .portrait img { aspect-ratio: 4 / 4; }
   .skills { grid-template-columns: 1fr; }
@@ -326,7 +336,7 @@ h1 { font-size: clamp(4rem, 8.3vw, 7.9rem); line-height: .97; letter-spacing: -.
   nav a::after { transition: transform 230ms var(--ease); }
   .button, .skills article { transition: transform 220ms var(--ease), background-color 220ms var(--ease), border-color 220ms var(--ease); }
   .projects article { transition: background-color 220ms var(--ease); }
-  .hero-copy > * { animation: intro-in 670ms var(--ease) backwards; }
+  .hero-text > *, .hero-copy .actions { animation: intro-in 670ms var(--ease) backwards; }
   .hero-copy h1 { animation-delay: 65ms; }
   .hero-copy .intro { animation-delay: 125ms; }
   .hero-copy .actions { animation-delay: 185ms; }
