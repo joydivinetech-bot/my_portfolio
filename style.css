@@ -262,6 +262,18 @@ h1 { font-size: clamp(4rem, 8.3vw, 7.9rem); line-height: .97; letter-spacing: -.
 }
 .projects article:hover { background: var(--surface); }
 .resume-section .split { padding: clamp(1.45rem, 4vw, 3rem); border: 1px solid var(--line); border-radius: 1rem; background: radial-gradient(ellipse at 0 0, #eee8fa, var(--panel) 72%); }
+.contact-details > div {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: .5rem 1rem;
+  align-items: baseline;
+  padding-block: .65rem;
+  border-top: 1px solid var(--line);
+}
+.contact-details dt { color: var(--text); font-weight: 700; }
+.contact-details a { overflow-wrap: anywhere; }
+.contact-details a:hover { color: var(--accent); }
+
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); background: var(--base); color: var(--muted); }
 .footer-main {
@@ -293,7 +305,6 @@ h1 { font-size: clamp(4rem, 8.3vw, 7.9rem); line-height: .97; letter-spacing: -.
   .footer-name { font-size: 1.25rem; }
   .footer-identity p + p { margin-top: .2rem; font-size: .9rem; }
   .footer-links { column-gap: .5rem; }
-  .footer-links a:last-child { grid-column: 1 / -1; }
   .site-footer a { font-size: .875rem; }
   .footer-bottom { padding-block: .15rem; }
 }
